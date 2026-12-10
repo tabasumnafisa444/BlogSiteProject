@@ -2,11 +2,19 @@
 
 {% block content %}
 
+
+
+
+
 <h1>{{ post.title }}</h1>
 
 <p>Category: {{ post.category }}</p>
 
+
+
 <p>Author: {{ post.author }}</p>
+
+
 
 {% if post.image %}
     <img src="{{ post.image.url }}" width="400">
@@ -14,15 +22,25 @@
 
 <p>{{ post.content }}</p>
 
+
+
+
 {% if user == post.author %}
+
+
 
 <a href="{% url 'update_post' post.id %}">
     Edit
 </a>
 
+
+
 <a href="{% url 'delete_post' post.id %}">
     Delete
 </a>
+
+
+
 
 {% endif %}
 
