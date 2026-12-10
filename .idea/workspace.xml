@@ -15,6 +15,7 @@
       <change afterPath="$PROJECT_DIR$/DailyBuzz/templates/blog/post_list.html" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/DailyBuzz/templates/registration/login.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DailyBuzz/config/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/DailyBuzz/config/settings.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
