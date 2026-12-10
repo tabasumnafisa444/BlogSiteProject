@@ -1,10 +1,225 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-</body>
-</html>
+{% block content %}
+
+<style>
+
+    /* Hero Section */
+
+    .hero {
+        background: linear-gradient(135deg, #7565df, #8c72df);
+        color: white;
+        text-align: center;
+        padding: 85px 20px 90px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+    }
+
+    .hero h1 {
+        color: white;
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        color: #e7e0ff;
+        font-size: 15px;
+        margin-bottom: 0;
+    }
+
+    /* Decorations */
+
+    .decoration {
+        position: absolute;
+        color: rgba(255,255,255,0.12);
+        font-size: 35px;
+    }
+
+    .shape-one {
+        top: 55px;
+        left: 10%;
+    }
+
+    .shape-two {
+        bottom: 65px;
+        left: 23%;
+    }
+
+    .shape-three {
+        top: 100px;
+        right: 16%;
+    }
+
+    .shape-four {
+        bottom: 50px;
+        right: 9%;
+    }
+
+    /* Categories */
+
+    .featured {
+        background: #f0edf5;
+        padding: 55px 7%;
+        text-align: center;
+        margin-top: 35px;
+        border-radius: 15px;
+    }
+
+    .featured h2 {
+        color: #6845ae;
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .featured-description {
+        color: #81798e;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        max-width: 1150px;
+        margin: auto;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 30px 18px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(70, 50, 100, 0.07);
+        transition: 0.3s;
+        border: 1px solid #eee6fa;
+        text-decoration: none;
+        display: block;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(100, 70, 160, 0.13);
+    }
+
+    .feature-card .icon {
+        font-size: 35px;
+        margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+        color: #49376f;
+        font-size: 19px;
+        margin-bottom: 8px;
+    }
+
+    .feature-card p {
+        color: #81798e;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .feature-card:hover h3 {
+        color: #a16bd8;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
+        .featured-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 650px) {
+        .hero {
+            padding: 65px 18px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+        }
+
+        .featured-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <span class="decoration shape-one">✦</span>
+    <span class="decoration shape-two">✧</span>
+    <span class="decoration shape-three">✦</span>
+    <span class="decoration shape-four">✧</span>
+
+    <h1>Stories Worth Reading. Ideas Worth Sharing.</h1>
+
+    <p>
+        Discover the latest news, exciting stories,
+        and updates from around the world.
+    </p>
+
+</section>
+
+<!-- Featured Categories -->
+
+<section class="featured">
+
+    <h2>Explore DailyBuzz</h2>
+
+    <p class="featured-description">
+        Discover interesting stories and updates from around the world.
+    </p>
+
+    <div class="featured-grid">
+
+        {% for category in categories %}
+
+        <a href="{% url 'category_posts' category.id %}"
+           class="feature-card">
+
+            <div class="icon">
+
+                {% if category.name == "Animal" %}
+                    🐾
+
+                {% elif category.name == "Sports" %}
+                    ⚽
+
+                {% elif category.name == "Celebrity" %}
+                    🌟
+
+                {% elif category.name == "Gaza War" %}
+                    🌍
+
+                {% elif category.name == "Travel" %}
+                    ✈️
+
+                {% else %}
+                    📰
+
+                {% endif %}
+
+            </div>
+
+            <h3>{{ category.name }}</h3>
+
+            <p>Explore {{ category.name }} stories and latest updates.</p>
+
+        </a>
+
+        {% empty %}
+
+        <p>No categories available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

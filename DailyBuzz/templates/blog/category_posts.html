@@ -1,10 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-</body>
-</html>
+{% block content %}
+
+<h1>{{ category.name }} Posts</h1>
+
+<p>Explore all posts from {{ category.name }} category.</p>
+
+{% for post in posts %}
+
+<div class="post">
+
+    <h2>{{ post.title }}</h2>
+
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+    {% endif %}
+
+    <p><strong>Author:</strong> {{ post.author }}</p>
+
+    <p>{{ post.content|truncatewords:30 }}</p>
+
+    <a href="{% url 'post_detail' post.id %}">
+        Read More →
+    </a>
+
+</div>
+
+{% empty %}
+
+<div class="post">
+
+    <h3>No Posts Available!</h3>
+
+    <p>
+        There are no posts in this category yet.
+        Please check back later.
+    </p>
+
+</div>
+
+{% endfor %}
+
+<a href="{% url 'home' %}">← Back to Home</a>
+
+{% endblock %}
