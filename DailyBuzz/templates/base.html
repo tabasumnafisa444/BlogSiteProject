@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DailyBuzz | Blog & News</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #faf7ff;
+            color: #33304a;
+            line-height: 1.7;
+        }
+
+        /* Navigation Bar */
+
+        nav {
+            background: linear-gradient(135deg, #7856c9, #a77be8);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(100, 70, 160, 0.15);
+        }
+
+        .logo {
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffe29a;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffe29a;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 40px auto;
+            min-height: 65vh;
+        }
+
+        /* Headings */
+
+        h1 {
+            color: #6845ae;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #7655bd;
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            color: #49376f;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #625d70;
+        }
+
+        /* Post Cards */
+
+        .post {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(100, 70, 160, 0.08);
+            border: 1px solid #eee6fa;
+            transition: 0.3s;
+        }
+
+        .post:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(100, 70, 160, 0.15);
+        }
+
+        .post img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        /* Links */
+
+        a {
+            color: #8158cb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            color: #b16acb;
+        }
+
+        /* Buttons */
+
+        button {
+            background: linear-gradient(135deg, #805bc9, #ad7be1);
+            color: white;
+            padding: 11px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #6845ae;
+            transform: translateY(-2px);
+        }
+
+        /* Forms */
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            border: 1px solid #ded3f0;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #9873d5;
+            box-shadow: 0 0 5px rgba(152, 115, 213, 0.2);
+        }
+
+        textarea {
+            min-height: 130px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #302448;
+            color: #eee4ff;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: #e4d8f5;
+            margin: 0;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 650px) {
+
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 5px 8px;
+                display: inline-block;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">
+            Daily<span>Buzz.</span>
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/posts/">All Posts</a>
+            <a href="/create/">Write Post</a>
+            <a href="/accounts/register/">Register</a>
+            <a href="/accounts/login/">Login</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <div class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 DailyBuzz. All Rights Reserved.</p>
+
+        <p>Stories, Ideas & News – All in One Place.</p>
+
+    </footer>
+
+</body>
+
+</html>
