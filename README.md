@@ -51,4 +51,4 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Then open 'http://127.0.0.1:8000/' in your browser.
+Start the server with the commands above, then open `http://127.0.0.1:8000/` in your browser. This link only works while the server is running on your own computer.
